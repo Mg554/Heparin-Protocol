@@ -1,0 +1,80 @@
+/* Local stylesheet. No remote fonts, no third-party CSS. */
+:root {
+  color-scheme: light dark;
+  font: 100%/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  --line: #6b7280;
+  --warn: #9d2922;
+  --warn-bg: #fdf0ee;
+  --ok: #1a6d3a;
+  --muted: #4a4f57;
+  --stamp: rgba(157, 41, 34, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --line: #9aa3ad; --warn: #ffa99f; --warn-bg: #3a1a16; --ok: #6ee7a0; --muted: #c3c8d0; --stamp: rgba(255, 169, 159, 0.1); }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 1rem;
+  /* Permanent simulation watermark: survives a screenshot of the result. */
+  background-image: repeating-linear-gradient(-45deg, var(--stamp) 0 2px, transparent 2px 160px);
+}
+main { max-width: 52rem; margin: auto; }
+
+/* Minimum 14px body text; muted colour meets WCAG AA on both schemes. */
+small, .hint { font-size: 0.875rem; color: var(--muted); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+h1 { font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.15; margin: 0.3rem 0; }
+h2 { font-size: 1.2rem; margin: 0.2rem 0; }
+p { margin: 0.5rem 0; }
+
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.25rem; }
+nav a, button { padding: 0.55rem 0.85rem; border: 1px solid var(--line); border-radius: 0.35rem; }
+a { color: inherit; text-underline-offset: 0.2em; }
+nav a[aria-current] { background: CanvasText; color: Canvas; text-decoration: none; }
+button { font: inherit; cursor: pointer; background: Canvas; color: CanvasText; }
+button[type="submit"] { font-weight: 700; padding: 0.7rem 1.1rem; }
+
+fieldset { margin: 0 0 0.9rem; padding: 0.9rem; border: 1px solid var(--line); border-radius: 0.4rem; min-inline-size: 0; }
+legend, label { font-weight: 650; }
+.step legend { font-size: 1.05rem; }
+.step legend .num {
+  display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem;
+  margin-right: 0.4rem; border-radius: 50%; background: CanvasText; color: Canvas; font-size: 0.85rem;
+}
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.85rem; }
+.field label, .field small { display: block; }
+input:not([type="checkbox"]), select, textarea {
+  width: 100%; min-width: 0; font: inherit; padding: 0.5rem; margin-top: 0.2rem;
+}
+.check { display: flex; gap: 0.55rem; align-items: flex-start; margin: 0.75rem 0; }
+.check input { width: 1.2rem; height: 1.2rem; flex: none; margin-top: 0.2rem; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[aria-invalid="true"] { outline: 2px solid var(--warn); }
+
+.callout { border: 2px solid var(--warn); background: var(--warn-bg); padding: 0.75rem; border-radius: 0.35rem; }
+.callout strong, .warning, #error-summary strong { color: var(--warn); }
+#error-summary { border: 2px solid var(--warn); background: var(--warn-bg); padding: 0.75rem; border-radius: 0.35rem; margin-block: 1rem; }
+#error-summary ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+
+#result { margin-block: 1.25rem; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+/* The pump rate is what a user acts on, so it is the largest element on the page. */
+.headline { margin: 0.75rem 0; padding: 0.9rem; border: 2px solid var(--line); border-radius: 0.5rem; }
+.headline .value { font-size: clamp(2.4rem, 9vw, 3.4rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.headline .unit { font-size: 1.1rem; font-weight: 600; }
+.headline .secondary { font-size: 1.05rem; margin-top: 0.35rem; }
+ol#breakdown li { margin-block: 0.45rem; overflow-wrap: anywhere; }
+
+table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; font-size: 0.9375rem; }
+caption { text-align: left; font-weight: 650; padding-bottom: 0.35rem; }
+th, td { border: 1px solid var(--line); padding: 0.4rem 0.5rem; text-align: left; }
+tr[aria-current="true"] { background: var(--stamp); font-weight: 700; outline: 2px solid var(--warn); }
+
+textarea { min-height: 8rem; margin-block: 0.5rem; resize: vertical; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

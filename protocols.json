@@ -1,0 +1,189 @@
+{
+  "version": "audit-demo-3",
+  "source": "Reconstructed from the retired UI at 1dcae4bd. Not a publication or site policy.",
+  "approvedBy": null,
+  "effectiveDate": null,
+  "reviewedOn": null,
+  "sampleWindow": {
+    "warnAfterMinutes": 240,
+    "maxAgeMinutes": 360
+  },
+  "limits": {
+    "weightKg": {
+      "min": 30,
+      "max": 200,
+      "places": 2
+    },
+    "ceiling": {
+      "min": 0.01,
+      "max": 5000,
+      "places": 2
+    },
+    "current": {
+      "min": 0.01,
+      "max": 5000,
+      "places": 2
+    },
+    "apttSeconds": {
+      "min": 0.01,
+      "max": null,
+      "places": 2,
+      "minReportable": 10
+    },
+    "antiXa": {
+      "min": 0,
+      "max": 1000,
+      "places": 3
+    },
+    "antiXaUpper": {
+      "min": 0.001,
+      "max": 1000,
+      "places": 3
+    },
+    "plateletRef": {
+      "min": 0.01,
+      "max": 10000,
+      "places": 2
+    },
+    "plateletCurrent": {
+      "min": 0,
+      "max": 10000,
+      "places": 2
+    },
+    "totalUnits": {
+      "min": 1,
+      "max": 1000000,
+      "places": 1
+    },
+    "finalVolumeMl": {
+      "min": 0.01,
+      "max": 10000,
+      "places": 2
+    }
+  },
+  "protocols": {
+    "vte": {
+      "label": "DVT/PE",
+      "bolusPerKg": 80,
+      "bolusCap": 5000,
+      "startPerKg": 18,
+      "startCap": null,
+      "targetSeconds": [
+        60,
+        100
+      ],
+      "zones": [
+        {
+          "upper": 40,
+          "inclusive": false,
+          "factor": 3,
+          "bolusPerKg": 80,
+          "bolusCap": 5000,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 50,
+          "inclusive": false,
+          "factor": 2,
+          "bolusPerKg": 40,
+          "bolusCap": 3000,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 60,
+          "inclusive": false,
+          "factor": 1,
+          "bolusPerKg": 0,
+          "bolusCap": 0,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 100,
+          "inclusive": true,
+          "factor": 0,
+          "bolusPerKg": 0,
+          "bolusCap": 0,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 120,
+          "inclusive": true,
+          "factor": -1,
+          "bolusPerKg": 0,
+          "bolusCap": 0,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 150,
+          "inclusive": true,
+          "factor": -2,
+          "bolusPerKg": 0,
+          "bolusCap": 0,
+          "holdMinutes": 30
+        }
+      ]
+    },
+    "acs": {
+      "label": "ACS/NSTEMI",
+      "bolusPerKg": 60,
+      "bolusCap": 4000,
+      "startPerKg": 12,
+      "startCap": 1000,
+      "targetSeconds": [
+        50,
+        70
+      ],
+      "zones": [
+        {
+          "upper": 40,
+          "inclusive": false,
+          "factor": 2,
+          "bolusPerKg": 60,
+          "bolusCap": 4000,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 50,
+          "inclusive": false,
+          "factor": 1,
+          "bolusPerKg": 0,
+          "bolusCap": 0,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 70,
+          "inclusive": true,
+          "factor": 0,
+          "bolusPerKg": 0,
+          "bolusCap": 0,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 90,
+          "inclusive": true,
+          "factor": -1,
+          "bolusPerKg": 0,
+          "bolusCap": 0,
+          "holdMinutes": 0
+        },
+        {
+          "upper": 120,
+          "inclusive": true,
+          "factor": -2,
+          "bolusPerKg": 0,
+          "bolusCap": 0,
+          "holdMinutes": 30
+        }
+      ]
+    },
+    "high": {
+      "label": "High bleeding risk (sample)",
+      "bolusPerKg": 0,
+      "bolusCap": 0,
+      "startPerKg": 18,
+      "startCap": null,
+      "targetSeconds": null,
+      "zones": null
+    }
+  }
+}
